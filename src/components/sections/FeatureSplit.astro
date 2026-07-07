@@ -1,0 +1,22 @@
+---
+const { eyebrow, title = "", body = [], points = [], image, images = [], reverse = false, stats = [] } = Astro.props;
+const img = image || images[0];
+---
+<section class="pad wrap">
+  <div class:list={["studio", reverse && "rev"]}>
+    <div class="studio-fig" data-reveal>{img && <img src={img} alt={title.replace(/<[^>]+>/g, " ").trim()} />}</div>
+    <div class="studio-text" data-reveal>
+      {eyebrow && <span class="tag">{eyebrow}</span>}
+      <h2 class="h2" set:html={title}></h2>
+      {body.map((p: string) => <p>{p}</p>)}
+      {points.length > 0 && <ul class="plist">{points.map((pt: string) => <li>{pt}</li>)}</ul>}
+    </div>
+  </div>
+  {stats.length > 0 && (
+    <div class="stats" data-reveal>
+      {stats.map((s: any) => (
+        <div class="stat"><div class="sno" set:html={s.value}></div><div class="slabel">{s.label}</div></div>
+      ))}
+    </div>
+  )}
+</section>

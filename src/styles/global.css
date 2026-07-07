@@ -1,0 +1,221 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   BOLD / STUDIO — Brutalist Swiss.
+   A studio system with its OWN DNA: Archivo (heavy grotesk) + Space Mono, a cool
+   concrete-mono palette + one electric cobalt accent, hard 1px rules, ZERO radius,
+   oversized uppercase type, monospace coded labels, hard hover-inverts (no pills,
+   no arrows), and clip-wipe reveals. Deliberately shares nothing with the warm,
+   rounded, serif house style. `.dark` flips concrete↔ink.
+───────────────────────────────────────────────────────────────────────────── */
+:root{
+  --paper:#E9E7E0;        /* concrete off-white (cool, not cream) */
+  --panel:#DEDCD3;        /* slightly darker concrete panel      */
+  --ink:#121210;          /* near-black                          */
+  --ink-2:#4A4943;
+  --grey:#8B8A82;         /* concrete mid-grey                   */
+  --line:rgba(18,18,16,.16);
+  --accent:#1E2BE6;       /* electric cobalt — the only colour   */
+  --accent-2:#0A14B4;
+  --display:"Archivo",-apple-system,system-ui,"Helvetica Neue",Arial,sans-serif;
+  --sans:"Archivo",-apple-system,system-ui,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Space Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --gut:clamp(16px,4vw,40px);
+  --maxw:1400px;
+  --rule:1.5px solid var(--ink);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-weight:400;line-height:1.5;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;z-index:120;background:var(--ink);color:var(--paper);padding:.6em 1em}
+
+/* type */
+h1,h2,h3,h4{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.03em}
+.mega{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.035em;
+  font-size:clamp(2.9rem,9.2vw,8.4rem)}
+.h2{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.028em;
+  font-size:clamp(2.1rem,5.4vw,4.2rem)}
+.h3{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.98;letter-spacing:-.02em;
+  font-size:clamp(1.4rem,2.4vw,2rem)}
+.lead{font-size:clamp(1.02rem,1.35vw,1.2rem);line-height:1.5;max-width:52ch;color:var(--ink-2)}
+.mono{font-family:var(--mono)}
+/* coded label — replaces the house "eyebrow". monospace, numbered, no dot. */
+.tag{font-family:var(--mono);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.02em;
+  color:var(--ink);display:inline-flex;align-items:center;gap:.7em}
+.tag .no{color:var(--accent)}
+.tag::before{content:"";width:26px;height:1.5px;background:var(--ink)}
+.mlabel{font-family:var(--mono);font-size:.76rem;line-height:1.5;letter-spacing:.03em;text-transform:uppercase;color:var(--grey)}
+.pad{padding:clamp(3.6rem,7vw,6.5rem) 0}
+.rule{border:0;border-top:var(--rule)}
+
+/* buttons — hard rectangles, mono, invert on hover. no radius, no arrow. */
+.btn{display:inline-flex;align-items:center;gap:.7em;font-family:var(--mono);font-weight:700;font-size:.8rem;
+  text-transform:uppercase;letter-spacing:.08em;padding:1.05em 1.7em;border:var(--rule);background:transparent;
+  color:var(--ink);cursor:pointer;transition:background .18s,color .18s,border-color .18s;white-space:nowrap}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn-fill{background:var(--ink);color:var(--paper)}
+.btn-fill:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-accent:hover{background:var(--ink);border-color:var(--ink)}
+.tlink{font-family:var(--mono);font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;
+  border-bottom:2px solid var(--ink);padding-bottom:2px}
+.tlink:hover{color:var(--accent);border-color:var(--accent)}
+
+/* nav — hard bar, mono links, full-screen overlay on mobile. no pill, no burger icon. */
+header.nav{position:fixed;inset:0 0 auto 0;z-index:100;background:var(--paper);border-bottom:var(--rule)}
+.nav-inner{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut);height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.wordmark{font-family:var(--display);font-weight:900;font-size:1.32rem;text-transform:uppercase;letter-spacing:-.02em;display:flex;align-items:center;gap:.5em}
+.wordmark .reg{width:9px;height:9px;background:var(--accent);display:inline-block;align-self:flex-start;margin-top:.2em}
+.nav-links{display:flex;gap:26px;font-family:var(--mono);font-weight:400;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+.nav-links a{display:inline-flex;gap:.5em;color:var(--ink);transition:color .2s}
+.nav-links a .i{color:var(--accent)}
+.nav-links a:hover{color:var(--accent)}
+.nav-meta{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;color:var(--grey);letter-spacing:.03em}
+.menu-btn{display:none;font-family:var(--mono);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;
+  border:var(--rule);background:transparent;color:var(--ink);padding:.6em 1em;cursor:pointer}
+.overlay{position:fixed;inset:0;z-index:110;background:var(--ink);color:var(--paper);display:none;flex-direction:column;padding:calc(64px + 6vh) var(--gut) var(--gut)}
+.overlay.open{display:flex}
+.overlay a{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(2.4rem,11vw,4.5rem);line-height:1.02;letter-spacing:-.02em;border-bottom:1px solid rgba(255,255,255,.16);padding:.3em 0;display:flex;justify-content:space-between;align-items:baseline}
+.overlay a .i{font-family:var(--mono);font-size:1rem;color:var(--accent);font-weight:700}
+.overlay a:hover{color:var(--accent)}
+.overlay .x{position:absolute;top:20px;right:var(--gut);font-family:var(--mono);font-weight:700;text-transform:uppercase;font-size:.85rem;color:var(--paper);background:none;border:0;cursor:pointer}
+
+/* ── HERO — mono meta row, mega statement, full-bleed image, mono caption ── */
+.hero{padding-top:64px}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding:clamp(2.2rem,5vw,4rem) 0 clamp(1.4rem,3vw,2.2rem)}
+.hero-mega{max-width:16ch}
+.hero-mega .em{color:var(--accent)}
+.hero-side{max-width:34ch;display:flex;flex-direction:column;gap:1.4rem;align-items:flex-start}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-figure{position:relative;border-top:var(--rule);border-bottom:var(--rule)}
+.hero-figure img{width:100%;height:clamp(340px,54vw,660px);object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .5s}
+.hero-figure:hover img{filter:none}
+.hero-cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:.9rem 0}
+
+/* ── CAPABILITIES — hard-ruled index list, row inverts on hover ── */
+.cap-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(1.4rem,3vw,2.4rem)}
+.cap-list{border-top:var(--rule)}
+.cap{display:grid;grid-template-columns:5rem 1fr 1.4fr auto;gap:clamp(1rem,3vw,2.5rem);align-items:baseline;
+  padding:clamp(1.3rem,2.6vw,2.1rem) 0;border-bottom:var(--rule);transition:background .2s,color .2s,padding .3s}
+.cap .cno{font-family:var(--mono);font-weight:700;font-size:.95rem;color:var(--accent)}
+.cap .cname{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(1.5rem,3.2vw,2.5rem);letter-spacing:-.02em;line-height:.95}
+.cap .cdesc{font-size:.98rem;color:var(--ink-2);max-width:44ch}
+.cap .cmeta{font-family:var(--mono);font-size:.78rem;color:var(--grey);text-transform:uppercase;white-space:nowrap}
+.cap:hover{background:var(--ink);color:var(--paper);padding-left:clamp(1rem,2vw,2rem);padding-right:clamp(1rem,2vw,2rem)}
+.cap:hover .cdesc,.cap:hover .cmeta{color:rgba(233,231,224,.7)}
+.cap:hover .cno{color:#fff}
+
+/* ── MANIFESTO (statement) ── */
+.manifesto{font-family:var(--display);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:.94;
+  font-size:clamp(1.9rem,5.6vw,4.4rem);max-width:20ch}
+.manifesto .em{color:var(--accent)}
+.manifesto-sub{font-family:var(--mono);font-size:.92rem;color:var(--ink-2);max-width:52ch;margin-top:2rem;line-height:1.6;text-transform:none}
+
+/* ── SELECTED WORK — brutalist project grid, mono captions ── */
+.work-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(1.4rem,3vw,2.2rem)}
+.work-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(10px,1.4vw,20px)}
+.work-item{grid-column:span 3;display:block}
+.work-item:nth-child(3n+1){grid-column:span 4}
+.work-item:nth-child(3n+2){grid-column:span 2}
+.work-fig{position:relative;overflow:hidden;border:var(--rule);aspect-ratio:4/3}
+.work-item:nth-child(3n+2) .work-fig{aspect-ratio:3/4}
+.work-fig img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.03);transition:transform .6s cubic-bezier(.16,1,.3,1),filter .5s}
+.work-item:hover .work-fig img{transform:scale(1.04);filter:none}
+.work-fig .idx{position:absolute;top:0;left:0;background:var(--accent);color:#fff;font-family:var(--mono);font-weight:700;font-size:.76rem;padding:.4em .7em}
+.work-cap{display:flex;justify-content:space-between;gap:12px;padding:.75rem 0;border-bottom:var(--rule)}
+.work-cap .wn{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.05rem;letter-spacing:-.01em}
+.work-cap .wm{font-family:var(--mono);font-size:.76rem;color:var(--grey);text-transform:uppercase;text-align:right;white-space:nowrap}
+
+/* ── STUDIO (feature) + stats ── */
+.studio{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.studio.rev .studio-text{order:2}
+.studio-fig{border:var(--rule);overflow:hidden;aspect-ratio:4/3}
+.studio-fig img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.04)}
+.studio-text .h2{margin:1rem 0 1.4rem}
+.studio-text p{color:var(--ink-2);margin-bottom:1rem;max-width:46ch}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:var(--rule);margin-top:2rem}
+.stat{padding:1.4rem 0;border-bottom:var(--rule)}
+.stat .sno{font-family:var(--display);font-weight:900;font-size:clamp(2.2rem,4vw,3.2rem);letter-spacing:-.03em;line-height:.9}
+.stat .sno em{color:var(--accent);font-style:normal}
+.stat .slabel{font-family:var(--mono);font-size:.74rem;text-transform:uppercase;color:var(--grey);margin-top:.5rem;letter-spacing:.03em}
+.plist{list-style:none;margin-top:1.6rem;display:grid;gap:.7rem}
+.plist li{display:flex;gap:.8em;font-family:var(--mono);font-size:.9rem;color:var(--ink-2);text-transform:uppercase;letter-spacing:.02em}
+.plist li::before{content:"—";color:var(--accent)}
+
+/* ── PRESS (testimonials) — big pull-quotes, hard rules ── */
+.press{border-top:var(--rule)}
+.quote{padding:clamp(1.8rem,4vw,3rem) 0;border-bottom:var(--rule);display:grid;grid-template-columns:auto 1fr;gap:clamp(1.2rem,4vw,3.5rem);align-items:start}
+.quote .qno{font-family:var(--mono);font-weight:700;color:var(--accent);font-size:.9rem;padding-top:.6rem}
+.quote p{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(1.3rem,3vw,2.3rem);line-height:1.02;letter-spacing:-.02em}
+.quote cite{display:block;font-family:var(--mono);font-size:.78rem;color:var(--grey);text-transform:uppercase;font-style:normal;margin-top:1.1rem;letter-spacing:.03em}
+
+/* ── CTA — full-bleed ink block ── */
+.cta{background:var(--ink);color:var(--paper);border-top:6px solid var(--accent);position:relative;overflow:hidden}
+.cta-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.16;filter:grayscale(1) contrast(1.1);pointer-events:none}
+.cta-inner{max-width:var(--maxw);margin:0 auto;padding:clamp(3.5rem,8vw,7rem) var(--gut);position:relative;z-index:1}
+.cta .mega{max-width:16ch}
+.cta .mega .em{color:var(--accent)}
+.cta-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:clamp(2rem,4vw,3rem)}
+.cta .btn{border-color:var(--paper);color:var(--paper)}
+.cta .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.cta-meta{font-family:var(--mono);font-size:.8rem;color:rgba(233,231,224,.6);text-transform:uppercase;line-height:1.6}
+
+/* full-bleed image band (under the manifesto) */
+.band{position:relative;border-top:var(--rule);border-bottom:var(--rule);margin-top:clamp(2rem,5vw,4rem)}
+.band img{width:100%;height:clamp(320px,46vw,580px);object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .6s}
+.band:hover img{filter:none}
+.band-cap{position:absolute;left:var(--gut);bottom:1.1rem;color:#fff;font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;mix-blend-mode:difference}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(1.5rem,4vw,3rem);align-items:end}
+.email-mega{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(1.8rem,6vw,4.6rem);letter-spacing:-.03em;line-height:.92;display:inline-block;border-bottom:3px solid transparent}
+.email-mega:hover{color:var(--accent);border-color:var(--accent)}
+.contact-detail{display:grid;gap:.6rem;font-family:var(--mono);font-size:.86rem;text-transform:uppercase;color:var(--ink-2);letter-spacing:.02em}
+.contact-detail a:hover{color:var(--accent)}
+
+/* footer */
+.foot{border-top:var(--rule);background:var(--paper)}
+.foot-inner{max-width:var(--maxw);margin:0 auto;padding:clamp(2.5rem,5vw,4rem) var(--gut)}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+.foot-grid h4{font-family:var(--mono);font-weight:700;font-size:.74rem;text-transform:uppercase;color:var(--grey);margin-bottom:1rem;letter-spacing:.04em}
+.foot-grid ul{list-style:none;display:grid;gap:.5rem;font-family:var(--mono);font-size:.82rem;text-transform:uppercase}
+.foot-grid a:hover{color:var(--accent)}
+.foot-word{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(3rem,13vw,10rem);letter-spacing:-.04em;line-height:.8;color:var(--ink);padding:clamp(1.5rem,4vw,3rem) 0 0;overflow:hidden}
+.foot-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:.74rem;text-transform:uppercase;color:var(--grey);padding-top:1.4rem;border-top:var(--line);margin-top:1.5rem}
+
+/* ── MOTION — clip-wipe reveal (hard, mechanical). not a soft fade-up. ── */
+@media (prefers-reduced-motion:no-preference){
+  html.js [data-reveal]{clip-path:inset(0 0 100% 0);transition:clip-path .85s cubic-bezier(.16,1,.3,1)}
+  html.js [data-reveal].is-visible{clip-path:inset(0 0 0 0)}
+}
+
+/* responsive */
+@media(max-width:900px){
+  .nav-links,.nav-meta{display:none}.menu-btn{display:inline-block}
+  .hero-top{flex-direction:column;align-items:flex-start;gap:1.4rem}
+  .cap{grid-template-columns:3rem 1fr;gap:.6rem 1.2rem}
+  .cap .cdesc{grid-column:2}.cap .cmeta{grid-column:2;margin-top:.3rem}
+  .work-grid{grid-template-columns:repeat(2,1fr)}
+  .work-item,.work-item:nth-child(3n+1),.work-item:nth-child(3n+2){grid-column:span 1}
+  .work-item:nth-child(3n+2) .work-fig{aspect-ratio:4/3}
+  .studio{grid-template-columns:1fr}.studio.rev .studio-text{order:0}
+  .contact-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .work-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .quote{grid-template-columns:1fr}.quote .qno{padding-top:0}
+}
+
+/* ── DARK — hard flip to ink ground ── */
+.dark{--paper:#121210;--panel:#1B1B18;--ink:#E9E7E0;--ink-2:#B8B7AE;--grey:#77766E;--line:rgba(233,231,224,.16);--accent:#5D6BFF}
+.dark body,.dark{background:var(--paper);color:var(--ink)}
+.dark .hero-figure img,.dark .work-fig img,.dark .studio-fig img{filter:grayscale(1) contrast(1.05) brightness(.9)}
+.dark .cta{background:#000}

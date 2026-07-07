@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "slug": "driptech",
+    "noindex": true,
+    "templateVersion": "2.0.0"
+  },
+  "business": {
+    "name": "DripTech",
+    "category": "trades",
+    "tagline": "Irrigation & urban-water systems, designed and supplied across Zimbabwe",
+    "suburb": "Glenara",
+    "city": "Harare",
+    "province": "Zimbabwe",
+    "address": "Glenara Avenue, Harare, Zimbabwe",
+    "phoneDisplay": "0867 700 7000",
+    "phoneE164": "+2638677007000",
+    "hours": [
+      { "day": "Mon – Fri", "time": "08:00 – 17:00" },
+      { "day": "Sat", "time": "08:00 – 13:00" }
+    ],
+    "social": {
+      "facebook": "https://www.facebook.com/driptechirrigation/",
+      "instagram": "https://www.instagram.com/driptech_zimbabwe/"
+    }
+  },
+  "brand": {
+    "templateKey": "bold",
+    "theme": "light",
+    "paletteKey": "ocean",
+    "logoMode": "wordmark"
+  },
+  "headerCta": { "label": "Get a quote", "href": "#contact" },
+  "pages": [
+    {
+      "slug": "/",
+      "title": "Home",
+      "description": "DripTech — Zimbabwe's end-to-end irrigation and urban-water partner since 1995. Tanks, pumps, drip, centre pivots, pipes, filters and generators, designed, supplied, installed and supported.",
+      "sections": [
+        {
+          "type": "hero",
+          "headline": "Everything <span class=\"em\">irrigation.</span>",
+          "subhead": "DripTech designs, supplies and installs irrigation and urban-water systems across Zimbabwe — from a single drip line to a full centre pivot. One partner for the whole job, since 1995.",
+          "primaryCta": { "label": "Get a quote", "href": "#contact" },
+          "secondaryCta": { "label": "Our range", "href": "#work" },
+          "image": "/assets/hero-main.webp",
+          "chips": [
+            { "k": "Est", "v": "1995" },
+            { "k": "Coverage", "v": "Zimbabwe-wide" },
+            { "k": "Milestone", "v": "30 years" }
+          ],
+          "trust": [
+            "Netafim · K-Rain · DAB · Rivulis · Tesla",
+            "Design → supply → install → support"
+          ]
+        },
+        {
+          "type": "services",
+          "eyebrow": "Capabilities",
+          "title": "One partner,<br>the whole system.",
+          "items": [
+            { "icon": "DSN", "title": "Design & advice", "blurb": "We size and design your system — drip, pivot, overhead or micro-jet — around your crop, soil and water source." },
+            { "icon": "SUP", "title": "Supply", "blurb": "Tanks, pumps, pipes, filters, fittings and generators — well-stocked across our branch network." },
+            { "icon": "INS", "title": "Installation", "blurb": "Professional installation of irrigation and pumping systems, done right the first time." },
+            { "icon": "SPR", "title": "Spares & support", "blurb": "Genuine spares and technical back-up long after the sale — the relationship doesn't end at delivery." }
+          ]
+        },
+        {
+          "type": "statement",
+          "text": "Every drop, where it's needed —",
+          "highlight": "nothing wasted.",
+          "sub": "For thirty years we've brought the forefront of irrigation technology to Zimbabwe's farmers, mines, estates and homes — building systems that make water go further.",
+          "image": "/assets/band.webp"
+        },
+        {
+          "type": "products",
+          "eyebrow": "Products",
+          "title": "What we <span class=\"em\">supply.</span>",
+          "imageFit": "cover",
+          "filters": ["All", "Irrigation", "Water", "Power"],
+          "items": [
+            { "name": "Water Tanks", "category": "Water", "note": "1000–5000L food-grade HDPE, triple-layered, made in Zimbabwe.", "image": "/assets/proj-1.webp" },
+            { "name": "Pumps", "category": "Water", "note": "Submersible, booster, de-watering, mining and firefighting pumps.", "image": "/assets/proj-2.webp" },
+            { "name": "Drip Irrigation", "category": "Irrigation", "note": "Precise, low-water drip systems for row crops and orchards.", "image": "/assets/proj-3.webp" },
+            { "name": "Overhead Irrigation", "category": "Irrigation", "note": "Sprinkler and overhead systems for pasture and broadacre.", "image": "/assets/proj-4.webp" },
+            { "name": "Centre Pivots", "category": "Irrigation", "note": "Full centre-pivot systems for large-scale, even coverage.", "image": "/assets/proj-5.webp" },
+            { "name": "Pipes & Fittings", "category": "Water", "note": "Underground PVC, LDPE and every fitting to connect it.", "image": "/assets/proj-6.webp" },
+            { "name": "Filters", "category": "Water", "note": "Filtration that protects every system from silt and debris.", "image": "/assets/proj-7.webp" },
+            { "name": "Generators", "category": "Power", "note": "Reliable power generation to keep pumps running off-grid.", "image": "/assets/proj-8.webp" },
+            { "name": "Boreholes", "category": "Water", "note": "Borehole equipment, pressure tanks and controllers.", "image": "/assets/proj-9.webp" }
+          ]
+        },
+        {
+          "type": "featureSplit",
+          "eyebrow": "About DripTech",
+          "title": "Thirty years of<br>getting water moving.",
+          "body": [
+            "DripTech opened in 1995 as a micro-irrigation specialist and grew into a one-stop irrigation and urban-water provider, with a branch network across Zimbabwe.",
+            "We give you an end-to-end solution — advising on design, supplying every part, installing it, and backing it with spares and technical support. We build long-term partnerships, not once-off sales."
+          ],
+          "points": [
+            "End-to-end: design, supply, install, support",
+            "Well-stocked branches across Zimbabwe",
+            "Trusted brands: Netafim, K-Rain, DAB, Rivulis"
+          ],
+          "image": "/assets/studio.webp",
+          "stats": [
+            { "value": "1995", "label": "Established" },
+            { "value": "30", "label": "Years serving Zimbabwe" },
+            { "value": "14", "label": "Trusted brands" }
+          ]
+        },
+        {
+          "type": "testimonials",
+          "title": "Trusted since 1995",
+          "items": [
+            { "quote": "DripTech has been a great blessing to our business. They do not just meet our requirements but go beyond in providing the best possible products, support, pricing and technical assistance.", "name": "Shaun Penny", "role": "" },
+            { "quote": "For the past decade, we have been procuring high quality and durable irrigation pumps and materials from DripTech Irrigation branches across Zimbabwe.", "name": "Danayi Nyamugure", "role": "Scorefield Enterprises" },
+            { "quote": "I have found DAB equipment to be of really good quality and I'm absolutely loving the Netafim plastic sprinklers and spray line.", "name": "Rob Stokes", "role": "ROC Systems" }
+          ]
+        },
+        {
+          "type": "cta",
+          "heading": "Let's get your <span class=\"em\">water moving.</span>",
+          "sub": "Get a system designed, or find your nearest branch.\n0867 700 7000",
+          "primaryCta": { "label": "Get a quote", "href": "#contact" },
+          "secondaryCta": { "label": "Call us", "href": "tel:+2638677007000" },
+          "image": "/assets/concrete.webp"
+        },
+        {
+          "type": "contact",
+          "eyebrow": "Contact",
+          "title": "Get a quote",
+          "intro": "Tell us about your site, crop and water source — we'll design and quote the right system. Prefer to talk? Call 0867 700 7000 or visit your nearest branch."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+---
+const { text, highlight, sub, image } = Astro.props;
+---
+<section class="pad wrap">
+  <h2 class="manifesto" data-reveal>{text}{highlight && <Fragment> <span class="em">{highlight}</span></Fragment>}</h2>
+  {sub && <p class="manifesto-sub" data-reveal>{sub}</p>}
+</section>
+{image && (
+  <figure class="band" data-reveal>
+    <img src={image} alt="" />
+    <figcaption class="band-cap">Salt River — site study, 2024</figcaption>
+  </figure>
+)}

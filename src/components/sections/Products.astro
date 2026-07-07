@@ -1,0 +1,27 @@
+---
+// Shared "products" section, rendered by the bold skin as a SELECTED WORK project grid.
+const { eyebrow, title = "", items = [] } = Astro.props;
+---
+<section class="pad wrap">
+  <div class="work-head">
+    <div data-reveal>
+      {eyebrow && <span class="tag">{eyebrow}</span>}
+      <h2 class="h2" style="margin-top:1.1rem" set:html={title}></h2>
+    </div>
+    <span class="mlabel" data-reveal>[ {String(items.length).padStart(2, "0")} projects ]</span>
+  </div>
+  <div class="work-grid">
+    {items.map((it: any, i: number) => (
+      <a class="work-item" href={it.href ?? "#"} data-reveal>
+        <div class="work-fig">
+          <span class="idx">{String(i + 1).padStart(2, "0")}</span>
+          {it.image && <img src={it.image} alt={it.name} />}
+        </div>
+        <div class="work-cap">
+          <span class="wn">{it.name}</span>
+          <span class="wm">{[it.category, it.price].filter(Boolean).join(" — ")}</span>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>

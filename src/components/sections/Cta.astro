@@ -1,0 +1,16 @@
+---
+const { heading, sub, primaryCta, secondaryCta, image } = Astro.props;
+---
+<section class="cta">
+  {image && <img class="cta-bg" src={image} alt="" />}
+  <div class="cta-inner">
+    <h2 class="mega" data-reveal set:html={heading}></h2>
+    <div class="cta-row">
+      <div data-reveal style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href={primaryCta.href} class="btn btn-accent">{primaryCta.label}</a>
+        {secondaryCta && <a href={secondaryCta.href} class="btn">{secondaryCta.label}</a>}
+      </div>
+      {sub && <p class="cta-meta" data-reveal>{sub}</p>}
+    </div>
+  </div>
+</section>

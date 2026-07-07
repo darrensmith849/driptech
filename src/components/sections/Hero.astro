@@ -1,0 +1,35 @@
+---
+import { business } from "../../lib/content";
+const { headline, subhead, primaryCta, secondaryCta, image, chips = [], trust = [] } = Astro.props;
+const b = business;
+const cap = trust.length ? trust : [b.tagline];
+---
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-metarow" data-reveal style="display:flex;gap:2.4rem;flex-wrap:wrap;padding-top:1.6rem">
+      {chips.map((c: any) => <span class="mlabel">{c.k} / {c.v}</span>)}
+    </div>
+    <div class="hero-top">
+      <h1 class="hero-mega mega" data-reveal set:html={headline}></h1>
+      <div class="hero-side">
+        <p class="lead" data-reveal>{subhead}</p>
+        <div class="hero-cta" data-reveal>
+          <a href={primaryCta.href} class="btn btn-fill">{primaryCta.label}</a>
+          {secondaryCta && <a href={secondaryCta.href} class="btn">{secondaryCta.label}</a>}
+        </div>
+      </div>
+    </div>
+  </div>
+  {image && (
+    <figure class="hero-figure" data-reveal>
+      <img src={image} alt={headline.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()} />
+    </figure>
+  )}
+  <div class="wrap">
+    <div class="hero-cap">
+      {cap.map((t: string, i: number) => (
+        <span class="mlabel">{String(i + 1).padStart(2, "0")} — <span set:html={t}></span></span>
+      ))}
+    </div>
+  </div>
+</section>

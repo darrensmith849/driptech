@@ -1,0 +1,25 @@
+---
+import { business } from "../../lib/content";
+const { eyebrow, title, intro } = Astro.props;
+const b = business;
+---
+<section class="pad wrap">
+  <div class="cap-head">
+    <div data-reveal>
+      {eyebrow && <span class="tag">{eyebrow}</span>}
+      {title && <h2 class="h2" style="margin-top:1.1rem">{title}</h2>}
+    </div>
+  </div>
+  <div class="contact-grid">
+    <div data-reveal>
+      {b.email && <a class="email-mega" href={`mailto:${b.email}`}>{b.email}</a>}
+      {intro && <p class="lead" style="margin-top:1.8rem">{intro}</p>}
+    </div>
+    <div class="contact-detail" data-reveal>
+      {b.address && <span>{b.address}</span>}
+      {b.phoneDisplay && <a href={`tel:${b.phoneE164 ?? b.phoneDisplay}`}>{b.phoneDisplay}</a>}
+      {b.hours && b.hours.length > 0 && <span>{b.hours[0].day}, {b.hours[0].time}</span>}
+      {b.social.instagram && <a href={b.social.instagram}>Instagram</a>}
+    </div>
+  </div>
+</section>

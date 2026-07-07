@@ -1,0 +1,23 @@
+---
+// Shared "testimonials" section, rendered by the bold skin as PRESS pull-quotes.
+const { title, items = [] } = Astro.props;
+---
+<section class="pad wrap">
+  <div class="cap-head">
+    <div data-reveal>
+      <span class="tag">Press</span>
+      {title && <h2 class="h2" style="margin-top:1.1rem">{title}</h2>}
+    </div>
+  </div>
+  <div class="press">
+    {items.map((q: any, i: number) => (
+      <blockquote class="quote" data-reveal>
+        <span class="qno">{String(i + 1).padStart(2, "0")}</span>
+        <div>
+          <p>{q.quote}</p>
+          <cite>{[q.name, q.role].filter(Boolean).join(" — ")}</cite>
+        </div>
+      </blockquote>
+    ))}
+  </div>
+</section>

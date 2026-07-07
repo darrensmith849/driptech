@@ -1,0 +1,94 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { content } from "../lib/content";
+
+interface Props { title?: string; description?: string; }
+const b = content.business;
+const pageTitle = Astro.props.title ? `${Astro.props.title} · ${b.name}` : `${b.name} — ${b.tagline}`;
+const description = Astro.props.description ?? `${b.name}${b.suburb ? " in " + b.suburb : ""} — ${b.tagline}.`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://factory-bold.pages.dev");
+const accent = content.brand.accent;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: b.name,
+  description: b.tagline,
+  ...(b.phoneE164 ? { telephone: b.phoneE164 } : {}),
+  ...(b.email ? { email: b.email } : {}),
+  ...(b.address ? { address: { "@type": "PostalAddress", streetAddress: b.address, addressLocality: b.city, addressRegion: b.province, addressCountry: "ZA" } } : {}),
+  sameAs: [b.social.facebook, b.social.instagram].filter(Boolean),
+};
+---
+<!doctype html>
+<html lang="en" class={content.brand.theme === "dark" ? "dark" : undefined}>
+  <head>
+    <meta charset="UTF-8" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {content.meta.noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={canonical.href} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {accent && <style is:inline set:html={`:root{--accent:${accent}}`}></style>}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:site_name" content={b.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    <script>
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // full-screen overlay menu
+      const overlay = document.getElementById("overlay");
+      const setMenu = (open: boolean) => {
+        if (overlay) overlay.classList.toggle("open", open);
+        document.body.style.overflow = open ? "hidden" : "";
+      };
+      document.getElementById("menuBtn")?.addEventListener("click", () => setMenu(true));
+      document.getElementById("overlayClose")?.addEventListener("click", () => setMenu(false));
+      overlay?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+
+      // clip-wipe reveal — scroll driven, NO IntersectionObserver dependency
+      // (content must never stay hidden: reveal above-fold on load, the rest on scroll).
+      const els = [...document.querySelectorAll("[data-reveal]")] as HTMLElement[];
+      els.forEach((el) => {
+        const p = el.parentElement;
+        const sibs = p ? [...p.querySelectorAll(":scope > [data-reveal]")] : [];
+        el.style.transitionDelay = (sibs.length > 1 ? sibs.indexOf(el) * 70 : 0) + "ms";
+      });
+      const reveal = () => {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        for (const el of els) {
+          if (!el.classList.contains("is-visible") && el.getBoundingClientRect().top < vh * 0.9) {
+            el.classList.add("is-visible");
+          }
+        }
+      };
+      if (reduce) {
+        els.forEach((el) => el.classList.add("is-visible"));
+      } else {
+        reveal();
+        addEventListener("scroll", reveal, { passive: true });
+        addEventListener("resize", reveal, { passive: true });
+        addEventListener("load", reveal);
+        setTimeout(reveal, 200);
+      }
+    </script>
+  </body>
+</html>
